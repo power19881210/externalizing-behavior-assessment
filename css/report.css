@@ -1,0 +1,64 @@
+/* ===== A4 報告（PDF 與 HTML 報告共用）794×1123 px ===== */
+#render { position: fixed; left: -10000px; top: 0; width: 794px; }
+#render.pdftext, #render.pdftext * { font-family: "tcpdf" !important; }
+.pg { position: relative; width: 794px; height: 1123px; background: #fff; color: #1d1d1d; padding: 40px 50px 0; font: 13.5px/1.55 "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, serif; overflow: hidden; }
+.pg .ph { display: flex; justify-content: space-between; font-size: 11px; color: #555; border-bottom: 1px solid #9aa9b1; padding-bottom: 3px; margin-bottom: 10px; }
+.pg .pf { position: absolute; left: 50px; right: 50px; bottom: 22px; display: flex; justify-content: space-between; font-size: 10.5px; color: #555; border-top: 1px solid #c6d0d5; padding-top: 4px; }
+.rh { border-top: 6px solid #0f5e6e; padding-top: 10px; margin-bottom: 10px; }
+.rh.purple { border-top-color: #7a52a8; }
+.rh .eb { font-size: 11.5px; color: #0f5e6e; font-weight: 700; letter-spacing: .04em; }
+.rh.purple .eb { color: #7a52a8; }
+.rh h1 { font-size: 23px; margin: 4px 0 4px; line-height: 1.35; }
+.rh .st { font-size: 11.5px; color: #4b5b63; line-height: 1.6; }
+.h2 { font-size: 15.5px; font-weight: 700; color: #0f5e6e; border-bottom: 1.5px solid #0f5e6e; padding-bottom: 2px; margin: 14px 0 6px; }
+.cap { font-size: 14px; font-weight: 700; color: #0f5e6e; margin: 12px 0 4px; }
+.tblock { margin-bottom: 4px; }
+.pg table, .rep table { width: 100%; border-collapse: collapse; }
+.pg th, .pg td, .rep th, .rep td { border: 1px solid #a9b7be; padding: 4px 7px; vertical-align: middle; text-align: left; }
+.pg thead th, .rep thead th { background: #dcebee; font-size: 12.5px; line-height: 1.3; text-align: center; }
+.pg thead th small, .rep thead th small { font-weight: 400; font-size: 10px; }
+.pg tbody tr:nth-child(even), .rep tbody tr:nth-child(even) { background: #eff4f6; }
+table.info th { width: 16%; background: #eef3f5; font-weight: 700; font-size: 12.5px; }
+table.info td { width: 34%; }
+.ins { background: #f3f7f8; border-left: 4px solid #0f5e6e; padding: 7px 10px; font-size: 13px; }
+.sm { font-size: 11.5px; color: #4b5b63; }
+table.items td.no, table.items th.no { width: 40px; text-align: center; }
+table.items td.op, table.items th.op { width: 50px; text-align: center; padding: 3px 2px; }
+table.items td.cd, table.items th.cd { width: 50px; text-align: center; font-size: 11px; color: #444; }
+.mk { display: inline-block; width: 21px; height: 21px; line-height: 19px; text-align: center; border: 1.4px solid transparent; border-radius: 50%; color: #777; }
+.mk.on { border-color: #111; color: #111; font-weight: 700; }
+.dt { display: inline-block; width: 12px; height: 12px; border: 1.2px solid #666; border-radius: 50%; vertical-align: middle; }
+.dt.on { background: #111; border-color: #111; }
+table.score td { font-size: 13px; }
+table.score td small { font-size: 11px; color: #555; }
+table.score td.v { text-align: center; font-weight: 700; white-space: nowrap; }
+table.score tr.s-hit td { background: #fbe9e6; }
+table.score tr.s-mid td { background: #fdf3e1; }
+.bd { display: inline-block; font-weight: 700; margin-right: 3px; }
+.alert { margin-top: 8px; border: 1.5px solid #b3362b; color: #8c2a20; padding: 6px 10px; font-weight: 700; font-size: 13px; }
+ul.nt { margin: 4px 0; padding-left: 18px; font-size: 12.5px; }
+ul.nt li { margin: 2px 0; }
+.memo { border: 1px solid #a9b7be; min-height: 90px; padding: 8px 10px; white-space: pre-wrap; font-size: 13.5px; }
+table.src th { width: 18%; background: #eef3f5; font-size: 12px; }
+table.src td { font-size: 12px; }
+.refs { margin-top: 6px; font-size: 11.5px; line-height: 1.5; }
+.refs div { padding-left: 1.5em; text-indent: -1.5em; margin-top: 2px; word-break: break-all; }
+/* 比較長條圖 */
+.chart { border: 1px solid #d5cde0; border-radius: 6px; padding: 10px 12px 8px; }
+.crow { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px dashed #e2dcea; }
+.crow:last-of-type { border-bottom: 0; }
+.cl { width: 9.5em; flex: none; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.cl small { display: block; font-weight: 400; font-size: 10.5px; color: #666; }
+.cbars { position: relative; flex: 1; display: grid; grid-template-columns: 1fr 2.2em; row-gap: 3px; align-items: center; }
+.cbars .bar { height: 13px; position: absolute; left: 0; top: 0; border-radius: 0 3px 3px 0; min-width: 1px; }
+.cbars .bar.c { background: #8c67b5; }
+.cbars .bar.p { background: #2a9d8f; }
+.cbars .bv { font-size: 12px; font-weight: 700; padding-left: 4px; }
+.cbars .bw { position: relative; height: 13px; }
+.cbars .ref { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1.6px dashed #c0392b; }
+.legend { display: flex; gap: 16px; font-size: 11.5px; margin-top: 6px; }
+.legend i { display: inline-block; width: 14px; height: 9px; margin-right: 4px; vertical-align: 0; }
+.legend i.c { background: #8c67b5; } .legend i.p { background: #2a9d8f; } .legend i.r { border-left: 2px dashed #c0392b; width: 2px; height: 12px; }
+/* HTML 報告 */
+.rep { max-width: 190mm; margin: 10mm auto; padding: 0 6mm; font: 12pt/1.6 "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, serif; color: #1d1d1d; }
+@media print { .rep { margin: 0 auto; } .noprint { display: none; } tr { break-inside: avoid; } thead { display: table-header-group; } .h2, .cap { break-after: avoid; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
