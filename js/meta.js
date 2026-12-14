@@ -1,7 +1,7 @@
 // 各量表的說明、填答說明、計分規則與來源資訊（v0.9）
 // 來源查核日期：2026-12-14。「本次查詢未找到」不等於確定沒有，只代表尚未查到，請持續補充。
 
-const VERSION = "v0.9.1";
+const VERSION = "v0.9.3";
 
 // 量表網址代碼（#代碼 可直接開啟該量表），順序與 FORMS 相同
 const IDS = ["check", "srss", "psc17e", "vanderbilt-t", "dbd", "scared-c", "scared-p"];

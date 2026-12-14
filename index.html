@@ -5,10 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
+<script>
+// 在 LINE 內建瀏覽器開啟時，立刻改用外部瀏覽器（放在最前面，不受快取影響）
+(function () {
+  if (!/\bLine\//i.test(navigator.userAgent)) return;
+  var u = new URL(location.href);
+  if (u.searchParams.get("openExternalBrowser") === "1") return;
+  u.searchParams.set("openExternalBrowser", "1");
+  location.href = u.toString();
+})();
+</script>
 <title>國小學童外化行為評估與輔導觀察平台</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/report.css">
+<link rel="stylesheet" href="css/app.css?v=0.9.3">
+<link rel="stylesheet" href="css/report.css?v=0.9.3">
 </head>
 <body>
 <header class="top">
@@ -21,11 +31,11 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="render" aria-hidden="true"></div>
 
-<script src="js/data.js"></script>
-<script src="js/meta.js"></script>
-<script src="js/score.js"></script>
-<script src="js/pdfcore.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=0.9.3"></script>
+<script src="js/meta.js?v=0.9.3"></script>
+<script src="js/score.js?v=0.9.3"></script>
+<script src="js/pdfcore.js?v=0.9.3"></script>
+<script src="js/pdf.js?v=0.9.3"></script>
+<script src="js/app.js?v=0.9.3"></script>
 </body>
 </html>

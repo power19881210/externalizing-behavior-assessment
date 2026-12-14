@@ -272,7 +272,7 @@ route();
 const IN_LINE = /\bLine\//i.test(navigator.userAgent);
 if (IN_LINE) {
   const u = new URL(location.href);
-  if (u.searchParams.get("openExternalBrowser") !== "1") { u.searchParams.set("openExternalBrowser", "1"); location.replace(u.toString()); }
+  if (u.searchParams.get("openExternalBrowser") !== "1") { u.searchParams.set("openExternalBrowser", "1"); location.href = u.toString(); }
   // 若 LINE 沒有自動跳出去，就用無法關閉的畫面擋住，不能在 LINE 裡填寫
   document.body.classList.add("inline-block");
   const bg = document.createElement("div"); bg.className = "lm-bg";
