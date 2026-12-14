@@ -268,20 +268,18 @@ function drawCompareOut() {
 
 route();
 
-// ---------- LINE 內建瀏覽器提醒（LINE 內無法下載 PDF）----------
+// ---------- 禁止在 LINE 內建瀏覽器使用：自動改用外部瀏覽器開啟 ----------
 const IN_LINE = /\bLine\//i.test(navigator.userAgent);
-function lineModal(atDownload) {
-  if ($(".lm-bg")) return;
-  const u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1");
-  const bg = document.createElement("div"); bg.className = "lm-bg";
-  bg.innerHTML = `<div class="lm" role="dialog" aria-modal="true"><h2>⚠️ ${atDownload ? "LINE 裡無法下載 PDF" : "請改用外部瀏覽器開啟"}</h2>
-    <p>${atDownload ? "LINE 內建瀏覽器會擋下檔案下載，報告無法存到手機。" : "在 LINE 內建瀏覽器裡填寫，最後<b>無法下載 PDF 報告</b>。"}<br>請改用 Chrome 或 Safari 開啟本頁${atDownload ? "；注意：換瀏覽器後，目前填的答案不會帶過去" : "後再開始填寫"}。</p>
-    <div class="row"><a class="ext" href="${esc(u.toString())}">用外部瀏覽器開啟</a><button class="ok">${atDownload ? "知道了" : "我知道了"}</button></div>
-    <p class="hint">若按鈕沒反應：點右上角「⋮」→「用預設瀏覽器開啟」。</p></div>`;
-  document.body.append(bg);
-  bg.querySelector(".ok").onclick = () => bg.remove();
-}
 if (IN_LINE) {
-  lineModal(false);
-  document.addEventListener("click", e => { if (e.target.closest("#pdf, #cpdf, #html, #exp, #cexp")) { e.stopImmediatePropagation(); e.preventDefault(); lineModal(true); } }, true);
+  const u = new URL(location.href);
+  if (u.searchParams.get("openExternalBrowser") !== "1") { u.searchParams.set("openExternalBrowser", "1"); location.replace(u.toString()); }
+  // 若 LINE 沒有自動跳出去，就用無法關閉的畫面擋住，不能在 LINE 裡填寫
+  document.body.classList.add("inline-block");
+  const bg = document.createElement("div"); bg.className = "lm-bg";
+  bg.innerHTML = `<div class="lm" role="dialog" aria-modal="true"><h2>⚠️ 請用外部瀏覽器開啟</h2>
+    <p>本平台<b>不能在 LINE 裡使用</b>（LINE 內建瀏覽器無法下載報告）。<br>請改用 Chrome 或 Safari 開啟。</p>
+    <div class="row"><a class="ext" href="${esc(u.toString())}">用外部瀏覽器開啟</a></div>
+    <p class="hint">若按鈕沒反應：點右上角「⋮」→「用預設瀏覽器開啟」；<br>或複製網址，貼到 Chrome／Safari。</p></div>`;
+  document.body.append(bg);
+  app.innerHTML = "";
 }
