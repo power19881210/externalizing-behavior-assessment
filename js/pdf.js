@@ -19,13 +19,23 @@ function paginate(blocks, opt) {
   const over = () => { const last = pc.lastElementChild; return last && last.getBoundingClientRect().bottom - pc.parentElement.getBoundingClientRect().top > CONTENT_BOTTOM; };
   const room = () => CONTENT_BOTTOM - (pc.lastElementChild ? pc.lastElementChild.getBoundingClientRect().bottom - pc.parentElement.getBoundingClientRect().top : 0);
   newPage();
+  const asHtml = b => b.html !== undefined ? b.html : `<div class="tblock">${b.table.caption ? `<div class="cap">${b.table.caption}</div>` : ""}<table class="${b.table.cls || ""}"><thead>${b.table.head}</thead><tbody>${b.table.rows.join("")}</tbody></table></div>`;
   for (const b of blocks) {
+    if (!b.group) { place(b); continue; }
+    const g = document.createElement("div"); g.innerHTML = b.group.map(asHtml).join("");
+    pc.appendChild(g);
+    if (!over()) continue;
+    g.remove();
+    if (pc.children.length) { newPage(); pc.appendChild(g); if (!over()) continue; g.remove(); }
+    b.group.forEach(place); // 一頁放不下，改為一般分頁
+  }
+  function place(b) {
     if (b.html !== undefined) {
       if (b.keep && room() < b.keep && pc.children.length) newPage();
       const d = document.createElement("div"); d.innerHTML = b.html; const el = d.firstElementChild || d;
       pc.appendChild(el);
       if (over() && pc.children.length > 1) { el.remove(); newPage(); pc.appendChild(el); }
-      continue;
+      return;
     }
     const T = b.table; let first = true, tb;
     const start = cont => {
@@ -35,9 +45,9 @@ function paginate(blocks, opt) {
     };
     if (T.whole) { // 整張表放在同一頁：放不下就整張移到下一頁
       const w0 = start(false); T.rows.forEach(r => tb.insertAdjacentHTML("beforeend", r));
-      if (!over()) continue;
+      if (!over()) return;
       w0.remove();
-      if (pc.children.length) { newPage(); const w1 = start(false); T.rows.forEach(r => tb.insertAdjacentHTML("beforeend", r)); if (!over()) continue; w1.remove(); }
+      if (pc.children.length) { newPage(); const w1 = start(false); T.rows.forEach(r => tb.insertAdjacentHTML("beforeend", r)); if (!over()) return; w1.remove(); }
     }
     let w = start(false), n = 0;
     for (const r of T.rows) {
@@ -107,19 +117,23 @@ function scaleBlocks(st) {
     B.push(itemTable("", 0, 41, num([0, 1, 2], f.opts), i => a[i], { h: "向度", v: i => SCARED_CODE[i + 1] }));
   } else B.push(itemTable("", 0, f.qs.length, num(f.opts.map((_, j) => j), f.opts), i => a[i]));
 
-  B.push({
+  const G = [];
+  G.push({
     table: {
       caption: "四、計分與判讀", cls: "score", whole: true,
       head: `<tr><th>項目</th><th>結果</th><th>分數範圍</th><th>參考標準</th><th>判讀</th></tr>`,
-      rows: R.rows.map(r => `<tr class="s-${r.status}"><td><b>${esc(r.label)}</b>${r.sub ? `<br><small>${esc(r.sub)}</small>` : ""}</td><td class="v">${esc(r.value)}</td><td>${esc(r.range)}</td><td>${esc(r.ref)}</td><td>${STATUS_TXT[r.status] ? `<span class="bd">${STATUS_TXT[r.status]}</span>` : ""}${esc(r.verdict)}</td></tr>`),
+      rows: R.rows.map(r => `<tr class="s-${r.status}"><td><b>${esc(r.label)}</b>${r.sub ? ` <small>${esc(r.sub)}</small>` : ""}</td><td class="v">${esc(r.value)}</td><td>${esc(r.range)}</td><td>${esc(r.ref)}</td><td>${STATUS_TXT[r.status] ? `<span class="bd">${STATUS_TXT[r.status]}</span>` : ""}${esc(r.verdict)}</td></tr>`),
     },
   });
-  if (f.kind === "scared") B.push({ html: `<div class="sm" style="margin-top:4px">向度簡碼：PA/SO 恐慌／身體症狀、GA 廣泛性焦慮、SEP 分離焦慮、SOC 社交焦慮、SCH 懼學。</div>` });
-  R.alerts.forEach(t => B.push({ html: `<div class="alert">⚠ ${esc(t)}</div>` }));
-  B.push({ html: `<div><div class="h2">判讀提醒</div><ul class="nt">${R.notes.map(t => `<li>${esc(t)}</li>`).join("")}<li>計分方式：${esc(m.scoring)}</li></ul></div>`, keep: 120 });
-  B.push({ html: `<div><div class="h2">五、專業備註／個案概念化</div><div class="memo">${esc(st.notes) || "（未填寫）"}</div></div>`, keep: 140 });
-  const src = [["原始名稱", s.en], ["作者", s.authors], ["年份", s.year], ["適用年齡", s.age], ["填答者", s.informant], ["評估向度", s.domains], ["使用授權", s.license], ["中文版本", s.chinese], ["臺灣研究與常模", s.taiwan]];
-  B.push({ html: `<div><div class="h2">六、量表來源與使用限制</div><table class="src">${src.map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</table>${s.refs.length ? `<div class="refs"><b>參考文獻</b>${s.refs.map(r => `<div>${esc(r.t)}${r.u ? " " + esc(r.u) : ""}</div>`).join("")}</div>` : ""}<div class="sm" style="margin-top:6px">本報告含學生個人資料，請依個資規定妥善保管，勿於公開場合流傳。</div></div>`, keep: 200 });
+  if (f.kind === "scared") G.push({ html: `<div class="sm" style="margin-top:4px">向度簡碼：PA/SO 恐慌／身體症狀、GA 廣泛性焦慮、SEP 分離焦慮、SOC 社交焦慮、SCH 懼學。</div>` });
+  R.alerts.forEach(t => G.push({ html: `<div class="alert">⚠ ${esc(t)}</div>` }));
+  G.push({ html: `<div><div class="h2">判讀提醒</div><ul class="nt">${R.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`, });
+  G.push({ html: `<div><div class="h2">五、專業備註／個案概念化</div><div class="memo">${esc(st.notes) || "（未填寫）"}</div></div>`, });
+  const pair = [["作者", s.authors], ["年份", s.year], ["適用年齡", s.age], ["填答者", s.informant]];
+  const full = [["原始名稱", s.en], ["評估向度", s.domains], ["計分方式", m.scoring], ["使用授權", s.license], ["中文版本", s.chinese], ["臺灣研究與常模", s.taiwan]];
+  const srcRows = `<tr><th>${full[0][0]}</th><td colspan="3">${esc(full[0][1])}</td></tr>` + [0, 2].map(k => `<tr><th>${pair[k][0]}</th><td>${esc(pair[k][1])}</td><th>${pair[k + 1][0]}</th><td>${esc(pair[k + 1][1])}</td></tr>`).join("") + full.slice(1).map(([k, v]) => `<tr><th>${k}</th><td colspan="3">${esc(v)}</td></tr>`).join("");
+  G.push({ html: `<div class="srcsm"><div class="h2">六、量表來源與使用限制</div><table class="src">${srcRows}</table>${s.refs.length ? `<div class="refs"><b>參考文獻</b>${s.refs.map(r => `<div>${esc(r.t)}${r.u ? " " + esc(r.u) : ""}</div>`).join("")}</div>` : ""}<div class="sm" style="margin-top:4px">本報告含學生個人資料，請依個資規定妥善保管，勿於公開場合流傳。</div></div>` });
+  B.push({ group: G });
   return B;
 }
 
