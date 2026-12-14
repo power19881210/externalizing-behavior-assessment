@@ -79,3 +79,4 @@ ul.nt { font-size: 11.5px; line-height: 1.5; }
 .srcsm .h2, .pg .h2 { margin-top: 10px; }
 .memo { min-height: 56px; }
 table.score td:first-child { width: 34%; }
+table.items td { padding-top: var(--pad, 8px); padding-bottom: var(--pad, 8px); font-size: var(--ifs, 14px); }

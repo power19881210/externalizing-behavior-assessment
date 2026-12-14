@@ -159,7 +159,7 @@ function showResult() {
   $("#notes").oninput = e => (S.notes = e.target.value);
   $("#pdf").onclick = async e => {
     const b = e.currentTarget; b.disabled = true;
-    try { await savePdf(() => scaleBlocks(reportState()), { title: f.name, who: "學生：" + S.meta.caseid, foot: `國小學童外化行為評估與輔導觀察平台 ${VERSION}｜實務參考版，非診斷工具｜含個資，請妥善保管` }, fileName("pdf"), toast); dirty = false; }
+    try { await savePdf(() => scaleBlocks(reportState()), { fit: true, title: f.name, who: "學生：" + S.meta.caseid, foot: `國小學童外化行為評估與輔導觀察平台 ${VERSION}｜實務參考版，非診斷工具｜含個資，請妥善保管` }, fileName("pdf"), toast); dirty = false; }
     catch (err) { toast("PDF 產生失敗：" + err.message); console.error(err); }
     finally { b.disabled = false; }
   };

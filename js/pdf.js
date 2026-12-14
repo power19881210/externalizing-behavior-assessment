@@ -22,7 +22,7 @@ function paginate(blocks, opt) {
   const asHtml = b => b.html !== undefined ? b.html : `<div class="tblock">${b.table.caption ? `<div class="cap">${b.table.caption}</div>` : ""}<table class="${b.table.cls || ""}"><thead>${b.table.head}</thead><tbody>${b.table.rows.join("")}</tbody></table></div>`;
   for (const b of blocks) {
     if (!b.group) { place(b); continue; }
-    const g = document.createElement("div"); g.innerHTML = b.group.map(asHtml).join("");
+    const g = document.createElement("div"); g.className = "anal"; g.innerHTML = b.group.map(asHtml).join("");
     pc.appendChild(g);
     if (!over()) continue;
     g.remove();
@@ -72,7 +72,24 @@ async function savePdf(buildBlocks, opt, filename, status) {
   const holder = document.getElementById("render");
   holder.classList.add("pdftext");
   try {
-    const pages = paginate(buildBlocks(), opt);
+    let pages;
+    if (opt.fit) { // 題目排滿兩頁、分析一頁：由寬到緊試排，直到分析部分落在第 3 頁以內
+      const steps = [[9, 14.5], [8, 14], [7, 14], [6, 14], [5, 13.5], [4, 13.5], [3, 13], [2, 13], [1, 12.5]];
+      for (const [pad, fs] of steps) {
+        holder.style.setProperty("--pad", pad + "px"); holder.style.setProperty("--ifs", fs + "px");
+        pages = paginate(buildBlocks(), opt);
+        const ai = pages.findIndex(p => p.querySelector(".anal"));
+        if (ai >= 0 && ai <= 2) break;
+      }
+      const ai = pages.findIndex(p => p.querySelector(".anal"));
+      if (ai > 0) pages.slice(0, ai).forEach(pg => { // 剩餘空間平均分給該頁題目列，讓題目頁排滿
+        const rows = [...pg.querySelectorAll("table.items tbody tr")], pc = pg.querySelector(".pc");
+        if (!rows.length) return;
+        const top = pg.getBoundingClientRect().top, bottom = pc.lastElementChild.getBoundingClientRect().bottom - top;
+        const add = Math.min(36, (CONTENT_BOTTOM - 4 - bottom) / rows.length); // 題目少的量表不過度拉高
+        if (add > 0) rows.forEach(r => (r.style.height = r.getBoundingClientRect().height + add + "px"));
+      });
+    } else pages = paginate(buildBlocks(), opt);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
     pdf.addFileToVFS("TC-Regular.ttf", font.r); pdf.addFont("TC-Regular.ttf", "tcpdf", "normal");
@@ -81,7 +98,7 @@ async function savePdf(buildBlocks, opt, filename, status) {
     pages.forEach((p, i) => { if (i) pdf.addPage(); drawDom(pdf, p); });
     pdf.save(filename);
     status(`已下載 PDF（共 ${pages.length} 頁）`);
-  } finally { holder.innerHTML = ""; holder.classList.remove("pdftext"); }
+  } finally { holder.innerHTML = ""; holder.classList.remove("pdftext"); holder.style.removeProperty("--pad"); holder.style.removeProperty("--ifs"); }
 }
 
 // ---------- 單一量表報告 ----------
