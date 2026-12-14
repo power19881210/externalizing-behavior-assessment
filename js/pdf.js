@@ -33,6 +33,12 @@ function paginate(blocks, opt) {
       w.innerHTML = (T.caption ? `<div class="cap">${T.caption}${cont ? "（續）" : ""}</div>` : "") + `<table class="${T.cls || ""}"><thead>${T.head}</thead><tbody></tbody></table>`;
       pc.appendChild(w); tb = w.querySelector("tbody"); return w;
     };
+    if (T.whole) { // 整張表放在同一頁：放不下就整張移到下一頁
+      const w0 = start(false); T.rows.forEach(r => tb.insertAdjacentHTML("beforeend", r));
+      if (!over()) continue;
+      w0.remove();
+      if (pc.children.length) { newPage(); const w1 = start(false); T.rows.forEach(r => tb.insertAdjacentHTML("beforeend", r)); if (!over()) continue; w1.remove(); }
+    }
     let w = start(false), n = 0;
     for (const r of T.rows) {
       tb.insertAdjacentHTML("beforeend", r);
@@ -103,7 +109,7 @@ function scaleBlocks(st) {
 
   B.push({
     table: {
-      caption: "四、計分與判讀", cls: "score",
+      caption: "四、計分與判讀", cls: "score", whole: true,
       head: `<tr><th>項目</th><th>結果</th><th>分數範圍</th><th>參考標準</th><th>判讀</th></tr>`,
       rows: R.rows.map(r => `<tr class="s-${r.status}"><td><b>${esc(r.label)}</b>${r.sub ? `<br><small>${esc(r.sub)}</small>` : ""}</td><td class="v">${esc(r.value)}</td><td>${esc(r.range)}</td><td>${esc(r.ref)}</td><td>${STATUS_TXT[r.status] ? `<span class="bd">${STATUS_TXT[r.status]}</span>` : ""}${esc(r.verdict)}</td></tr>`),
     },
@@ -127,7 +133,7 @@ function compareBlocks(c) {
   B.push({ html: `<div><div class="h2">二、分數比較圖</div>${chartHtml(c.scores)}</div>`, keep: 420 });
   B.push({
     table: {
-      caption: "三、總分與五個焦慮向度", cls: "score",
+      caption: "三、總分與五個焦慮向度", cls: "score", whole: true,
       head: `<tr><th>向度</th><th>兒童</th><th>家長</th><th>差值<br><small>兒童－家長</small></th><th>國外參考值</th><th>摘要</th></tr>`,
       rows: c.scores.map(s => `<tr><td><b>${esc(s.name)}</b><br><small>0–${s.max}</small></td><td class="v">${s.c}${s.c >= s.t ? " ●" : ""}</td><td class="v">${s.p}${s.p >= s.t ? " ●" : ""}</td><td class="v">${s.c - s.p > 0 ? "+" : ""}${s.c - s.p}</td><td>≥ ${s.t}</td><td>${esc(diffText(s))}</td></tr>`),
     },

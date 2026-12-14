@@ -62,3 +62,7 @@ table.src td { font-size: 12px; }
 /* HTML 報告 */
 .rep { max-width: 190mm; margin: 10mm auto; padding: 0 6mm; font: 12pt/1.6 "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, serif; color: #1d1d1d; }
 @media print { .rep { margin: 0 auto; } .noprint { display: none; } tr { break-inside: avoid; } thead { display: table-header-group; } .h2, .cap { break-after: avoid; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* v0.9.1 題目表格加寬行距 */
+table.items td { padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 1.65; }
+table.items thead th { padding-top: 6px; padding-bottom: 6px; }
+table.info th, table.info td { padding-top: 7px; padding-bottom: 7px; }
