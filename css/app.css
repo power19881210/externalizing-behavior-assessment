@@ -154,3 +154,13 @@ textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
 .pos { color: var(--c3); font-weight: 700; } .neg { color: var(--c1); font-weight: 700; }
 .privacy { font-size: 13px; color: #6b5a2e; background: #fff8e6; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
 .hide { display: none !important; }
+/* LINE 提醒 */
+.lm-bg { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lm { background: #fff; border-radius: 16px; max-width: 380px; width: 100%; padding: 22px 20px 16px; text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.3); }
+.lm h2 { margin: 0 0 10px; font-size: 19px; color: var(--bad); }
+.lm p { margin: 0 0 14px; font-size: 15px; line-height: 1.7; }
+.lm .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.lm .ext, .lm .ok { border: 0; border-radius: 12px; padding: 11px 18px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+.lm .ext { background: #06c755; color: #fff; }
+.lm .ok { background: #eef2f4; color: #3a5260; }
+.lm .hint { font-size: 12.5px; color: var(--mute); margin: 12px 0 0; }
